@@ -1,3 +1,0 @@
-services:
-  ffc-pay-xb:
-    command: npm run start:debug

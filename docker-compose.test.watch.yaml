@@ -5,5 +5,5 @@ services:
         ./scripts/wait-for ffc-pay-xb-mssql:1433 --
         npm run test:watch"
     volumes:
-      - ./.git:/home/node/.git
+      - ./.git:/home/node/.git:ro
       - ./scripts:/home/node/scripts

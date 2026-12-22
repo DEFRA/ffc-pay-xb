@@ -1,5 +1,0 @@
-services:
-  ffc-pay-xb:
-    command: npm run test:debug
-    ports:
-      - "9110:9229"
