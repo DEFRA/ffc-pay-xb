@@ -7,6 +7,8 @@ services:
       target: development
     image: ffc-pay-xb-development
     container_name: ffc-pay-xb-development
+    ports:
+      - "127.0.0.1:3020:3020"
     volumes:
       - ./app:/home/node/app
       - ./package.json:/home/node/package.json:ro

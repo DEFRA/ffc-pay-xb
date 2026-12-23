@@ -6,7 +6,8 @@ services:
     image: ffc-pay-xb
     container_name: ffc-pay-xb
     depends_on:
-      - ffc-pay-xb-mssql
+      ffc-pay-xb-mssql:
+          condition: service_healthy
     cap_drop:
       - ALL
     security_opt:
