@@ -8,10 +8,10 @@ services:
     image: ffc-pay-xb-development
     container_name: ffc-pay-xb-development
     ports:
-      - "9110:9229"
+      - "127.0.0.1:3020:3020"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
       - ./scripts:/home/node/scripts
     entrypoint: >
       sh -c "
@@ -20,7 +20,7 @@ services:
 
   ffc-pay-xb-mssql:
     ports:
-      - "1433:1433"
+      - "127.0.0.1:1433:1433"
     volumes:
       - mssql_data:/var/opt/mssql
 

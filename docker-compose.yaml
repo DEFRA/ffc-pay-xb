@@ -6,7 +6,12 @@ services:
     image: ffc-pay-xb
     container_name: ffc-pay-xb
     depends_on:
-      - ffc-pay-xb-mssql
+      ffc-pay-xb-mssql:
+          condition: service_healthy
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-xb-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
@@ -25,6 +30,8 @@ services:
 
   ffc-pay-xb-mssql:
     image: mcr.microsoft.com/mssql/server:2022-latest
+    security_opt:
+      - no-new-privileges:true
     environment:
       ACCEPT_EULA: Y
       MSSQL_SA_PASSWORD: ThisIsNotReal!123
